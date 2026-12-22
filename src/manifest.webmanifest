@@ -1,0 +1,24 @@
+{
+  "id": "/?v=2",
+  "name": "Calzado Sacha · ERP",
+  "short_name": "Calzado Sacha",
+  "theme_color": "#b03a5b",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "scope": "./",
+  "start_url": "./?v=2",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
