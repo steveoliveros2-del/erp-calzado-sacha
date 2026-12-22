@@ -2,8 +2,8 @@
 
 Sistema integral de gestión empresarial (ERP) y e-commerce desarrollado para una fábrica de calzado, diseñado para digitalizar toda la cadena operativa: desde el diseño de prototipos y pedidos mayoristas/minoristas hasta la producción por etapas, inventario, nómina por destajo y finanzas.
 
-🔗 **Demo en vivo:** https://calzadosacha.web.app
-🛍️ **Tienda Virtual:** https://calzadosacha.web.app/tienda
+🔗 **Demo en vivo:** https://web.app  
+🛍️ **Tienda Virtual:** https://web.app
 
 ## 🚀 Módulos y Funcionalidades
 - **Control de Acceso por Roles (RBAC):** Perfiles para Dueño, Supervisor, Ventas, Almacén, Visor, Operarios de planta y Clientes externos.
