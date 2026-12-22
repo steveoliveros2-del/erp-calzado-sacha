@@ -10,7 +10,7 @@ import {
   statsChartOutline, constructOutline, checkboxOutline, bagHandleOutline, gridOutline,
   colorPaletteOutline, cubeOutline, medkitOutline, cashOutline, walletOutline,
   peopleOutline, personCircleOutline, cartOutline, logOutOutline, refreshOutline,
-  chevronDownOutline, chevronForwardOutline,
+  chevronDownOutline, chevronForwardOutline, storefrontOutline,
 } from 'ionicons/icons';
 
 import { ChatbotErpComponent } from './components/chatbot-erp.component';
@@ -40,15 +40,17 @@ interface GrupoMenu {
   ],
   template: `
     <ion-app>
-      <ion-split-pane contentId="main" [disabled]="!auth.user() || $any(auth.user())?.rol === 'cliente'">
-  @if (auth.user() && $any(auth.user())?.rol !== 'cliente') {
+      <ion-split-pane contentId="main" [disabled]="!esUsuarioInterno()">
+        @if (esUsuarioInterno()) {
           <ion-menu contentId="main">
             <ion-content style="--background: #ffffff; --padding-top: 12px;">
               <div class="brand" style="padding: 16px 16px 14px; border-bottom: 1px solid #f1f5f9; margin-bottom: 8px;">
                 <img src="assets/sachalogoprinc.png" alt="Calzado Sacha" style="max-height: 60px; max-width: 195px; width: auto; object-fit: contain; display: block; margin-bottom: 8px;" />
                 <div style="display:flex; align-items:center; gap:6px;">
                   <span style="width:8px; height:8px; border-radius:50%; background:#10b981; display:inline-block;"></span>
-                  <small style="color: #475569; font-size: 12px; font-weight: 600;">{{ u.nombre }} · <span style="text-transform: capitalize; color: #b03a5b;">{{ u.rol }}</span></small>
+                  <small style="color: #475569; font-size: 12px; font-weight: 600;">
+                    {{ auth.user()?.nombre }} · <span style="text-transform: capitalize; color: #b03a5b;">{{ auth.user()?.rol }}</span>
+                  </small>
                 </div>
               </div>
 
@@ -71,7 +73,6 @@ interface GrupoMenu {
                       </ion-menu-toggle>
                     }
                   } @else {
-                    <!-- CABECERA DEL SUBCONJUNTO DESPLEGABLE -->
                     <button
                       type="button"
                       (click)="toggleGrupo(grupo.id)"
@@ -129,20 +130,24 @@ export class AppComponent implements OnInit {
     produccion: true,
     finanzas: false,
   });
-u: any;
+
+  esUsuarioInterno = computed(() => {
+    const u = this.auth.user();
+    return !!u && (u.rol as string) !== 'cliente';
+  });
 
   constructor() {
     addIcons({
       statsChartOutline, constructOutline, checkboxOutline, bagHandleOutline, gridOutline,
       colorPaletteOutline, cubeOutline, medkitOutline, cashOutline, walletOutline,
       peopleOutline, personCircleOutline, cartOutline, logOutOutline, refreshOutline,
-      chevronDownOutline, chevronForwardOutline,
+      chevronDownOutline, chevronForwardOutline, storefrontOutline,
     });
   }
 
   gruposMenu = computed<GrupoMenu[]>(() => {
     const r = this.auth.user()?.rol;
-    if (!r) return [];
+    if (!r || (r as string) === 'cliente') return [];
     const admin = esAdmin(r);
 
     const grupos: GrupoMenu[] = [
@@ -162,7 +167,7 @@ u: any;
           { t: 'Muestras y desarrollo', url: '/muestras', icon: 'color-palette-outline', ok: admin || r === 'ventas' },
           { t: 'Clientes', url: '/clientes', icon: 'people-outline', ok: admin || r === 'ventas' },
           { t: 'Garantías y arreglos', url: '/garantias', icon: 'medkit-outline', ok: admin || r === 'ventas' },
-          { t: 'Ver Tienda Virtual', url: '/tienda', icon: 'bag-handle-outline', ok: admin || r === 'ventas' },
+          { t: 'Ver Tienda Virtual', url: '/tienda', icon: 'storefront-outline', ok: admin || r === 'ventas' },
         ].filter(i => i.ok),
       },
       {

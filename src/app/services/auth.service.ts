@@ -1,4 +1,4 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { EnvironmentInjector, Injectable, inject, runInInjectionContext, signal } from '@angular/core';
 import { Auth, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut } from '@angular/fire/auth';
 import { Firestore, doc, getDoc, setDoc } from '@angular/fire/firestore';
 import { Router } from '@angular/router';
@@ -10,6 +10,7 @@ export class AuthService {
   private auth = inject(Auth);
   private db = inject(Firestore);
   private router = inject(Router);
+  private injector = inject(EnvironmentInjector);
 
   user = signal<Usuario | null>(null);
   ready = signal(false);
@@ -27,8 +28,10 @@ export class AuthService {
       }
 
       try {
-        const refUsuario = doc(this.db, `usuarios/${fbUser.uid}`);
-        const snap = await getDoc(refUsuario);
+        const snap = await runInInjectionContext(this.injector, () =>
+          getDoc(doc(this.db, `usuarios/${fbUser.uid}`)),
+        );
+
         if (snap.exists()) {
           const data = snap.data() as Usuario;
           if (data.activo === false) {
@@ -40,8 +43,7 @@ export class AuthService {
               this.router.navigateByUrl('/tienda');
             }
           }
-        } else {
-          // Cliente nuevo que entra con Google desde la tienda pública -> rol exclusivo 'cliente'
+        } else if (window.location.pathname.startsWith('/tienda')) {
           const nuevoCliente: Usuario = {
             uid: fbUser.uid,
             nombre: fbUser.displayName || fbUser.email?.split('@')[0] || 'Cliente',
@@ -49,13 +51,15 @@ export class AuthService {
             rol: 'cliente' as Usuario['rol'],
             activo: true,
           };
-          await setDoc(refUsuario, nuevoCliente);
+          await runInInjectionContext(this.injector, () =>
+            setDoc(doc(this.db, `usuarios/${fbUser.uid}`), nuevoCliente),
+          );
           this.user.set(nuevoCliente);
-          if (!window.location.pathname.startsWith('/tienda')) {
-            this.router.navigateByUrl('/tienda');
-          }
+        } else {
+          this.user.set(null);
         }
-      } catch {
+      } catch (err) {
+        console.error('Error cargando perfil de usuario:', err);
         this.user.set(null);
       } finally {
         this.ready.set(true);
