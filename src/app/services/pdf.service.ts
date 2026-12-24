@@ -5,6 +5,7 @@ import { ETAPAS, etapaDe } from '../config/etapas';
 import type { Cliente, Orden, Pedido, Referencia, Tarea } from '../models';
 
 const TALLAS = ['34', '35', '36', '37', '38', '39', '40', '41'] as const;
+const DATOS_EMPRESA = 'Cra. 27 #20-24, Bucaramanga, Santander · Tel: (+57) 316 876 2181 · info@sachashoes.com.co';
 
 export interface FilaComprobanteNomina {
   fechaFin: number;
@@ -175,7 +176,7 @@ export class PdfService {
             .brand-wrap { display: flex; align-items: center; gap: 14px; }
             .brand-logo { max-height: 60px; max-width: 165px; object-fit: contain; }
             .brand { font-size: 22px; font-weight: 800; color: #b03a5b; }
-            .sub { font-size: 12px; color: #666; }
+            .sub { font-size: 11px; color: #555; margin-top: 2px; }
             .doc-info { text-align: right; font-size: 13px; }
             .box { border: 1px solid #ddd; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; background: #fafafa; }
             .box-title { font-size: 12px; font-weight: 700; text-transform: uppercase; color: #b03a5b; margin-bottom: 8px; }
@@ -197,8 +198,9 @@ export class PdfService {
             <div class="brand-wrap">
               ${logoSrc ? `<img src="${logoSrc}" alt="Logo" class="brand-logo" />` : ''}
               <div>
-                <div class="brand">CALZADO SACHA</div>
+                <div class="brand">SACHA SHOES COLOMBIA</div>
                 <div class="sub">Fábrica de Calzado · Nota de Pedido</div>
+                <div class="sub">${DATOS_EMPRESA}</div>
               </div>
             </div>
             <div class="doc-info">
@@ -238,7 +240,7 @@ export class PdfService {
           </table>
 
           <div class="firmas">
-            <div class="firma-linea">Firma Autorizada · Calzado Sacha</div>
+            <div class="firma-linea">Firma Autorizada · Sacha Shoes Colombia</div>
             <div class="firma-linea">Firma y Sello del Cliente (${p.cliente})</div>
           </div>
         </body>
@@ -517,7 +519,7 @@ export class PdfService {
           <div class="brand-wrap">
             ${logoSrc ? `<img src="${logoSrc}" alt="Logo" class="brand-logo" />` : ''}
             <div>
-              <div class="brand">CALZADO SACHA · LIQUIDACIÓN DE DESTAJO</div>
+              <div class="brand">SACHA SHOES · LIQUIDACIÓN DE DESTAJO</div>
               <div style="font-size:13px; margin-top:4px;">Operario: <strong>${nombreOperario}</strong></div>
             </div>
           </div>
@@ -607,14 +609,14 @@ export class PdfService {
       <html lang="es">
       <head>
         <meta charset="utf-8" />
-        <title>Catálogo Comercial - Calzado Sacha</title>
+        <title>Catálogo Comercial - Sacha Shoes Colombia</title>
         <style>
           body { font-family: 'Segoe UI', Arial, sans-serif; color: #222; margin: 0; padding: 20px; }
           .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #b03a5b; padding-bottom: 12px; margin-bottom: 20px; }
           .brand-wrap { display: flex; align-items: center; gap: 14px; }
           .brand-logo { max-height: 64px; max-width: 180px; object-fit: contain; }
           .brand { font-size: 24px; font-weight: 800; color: #b03a5b; letter-spacing: 0.5px; }
-          .sub { font-size: 13px; color: #555; }
+          .sub { font-size: 12px; color: #555; margin-top: 2px; }
           .meta { text-align: right; font-size: 12px; color: #666; }
           .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
           .item { border: 1px solid #e0e0e0; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; page-break-inside: avoid; background: #fff; }
@@ -628,7 +630,7 @@ export class PdfService {
           .chip { background: #f3e5ea; color: #7a203a; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 12px; }
           .precio-main { font-size: 20px; font-weight: 800; color: #b03a5b; margin-top: 10px; padding-top: 8px; border-top: 1px solid #f0f0f0; }
           .precio-sub { font-size: 14px; font-weight: 700; color: #1e8449; margin-top: 2px; }
-          .footer { margin-top: 24px; text-align: center; font-size: 12px; color: #666; border-top: 1px solid #ddd; padding-top: 10px; }
+          .footer { margin-top: 24px; text-align: center; font-size: 12px; color: #555; border-top: 1px solid #ddd; padding-top: 10px; line-height: 1.5; }
           @media print { body { padding: 0; } }
         </style>
       </head>
@@ -637,8 +639,9 @@ export class PdfService {
           <div class="brand-wrap">
             ${logoSrc ? `<img src="${logoSrc}" alt="Logo" class="brand-logo" />` : ''}
             <div>
-              <div class="brand">CALZADO SACHA</div>
+              <div class="brand">SACHA SHOES COLOMBIA</div>
               <div class="sub">Catálogo Mayorista · Colección Vigente</div>
+              <div class="sub">${DATOS_EMPRESA}</div>
             </div>
           </div>
           <div class="meta">
@@ -651,7 +654,8 @@ export class PdfService {
         <div class="grid">${tarjetasHtml}</div>
 
         <div class="footer">
-          Calzado Sacha · Precios sujetos a confirmación según volumen de pedido.
+          <strong>Sacha Shoes Colombia</strong> · ${DATOS_EMPRESA}<br>
+          Precios sujetos a confirmación según volumen de pedido.
         </div>
       </body>
       </html>

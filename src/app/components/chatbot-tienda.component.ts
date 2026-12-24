@@ -9,7 +9,7 @@ import { chatbubbleEllipsesOutline, closeOutline, sendOutline, sparklesOutline, 
 import type { Referencia } from '../models';
 import { DataService } from '../services/data.service';
 
-const WHATSAPP_VENTAS = '593990000000'; // <-- Reemplaza con el WhatsApp oficial de ventas de Calzado Sacha
+const WHATSAPP_VENTAS = '573168762181';
 
 interface MensajeTienda {
   autor: 'bot' | 'user';
@@ -28,7 +28,7 @@ interface MensajeTienda {
       <button
         type="button"
         (click)="toggleChat()"
-        title="Asesor Virtual Calzado Sacha"
+        title="Asesor Virtual Sacha Shoes Colombia"
         style="position:fixed; right:18px; bottom:18px; z-index:9999; background:#b03a5b; color:#fff; border:none; border-radius:999px; padding:12px 18px; display:flex; align-items:center; gap:8px; box-shadow:0 6px 20px rgba(176,58,91,0.38); cursor:pointer; font-weight:700; font-size:14px;"
       >
         <ion-icon name="chatbubble-ellipses-outline" style="font-size:20px;" />
@@ -44,7 +44,7 @@ interface MensajeTienda {
           <div style="display:flex; align-items:center; gap:8px;">
             <ion-icon name="sparkles-outline" style="font-size:19px;" />
             <div>
-              <div style="font-weight:700; font-size:14px; line-height:1.2;">Asesor Calzado Sacha</div>
+              <div style="font-weight:700; font-size:14px; line-height:1.2;">Asesor Sacha Shoes Colombia</div>
               <div style="font-size:11px; opacity:0.9;">En línea · Atención al cliente</div>
             </div>
           </div>
@@ -125,13 +125,13 @@ export class ChatbotTiendaComponent {
     'Modelos disponibles',
     'Guía de tallas',
     'Envíos y pagos',
-    'Compras al por mayor',
+    'Ubicación y contacto',
   ];
 
   mensajes = signal<MensajeTienda[]>([
     {
       autor: 'bot',
-      texto: '¡Hola! Bienvenido a Calzado Sacha. Estoy aquí para ayudarte con modelos, colores, guía de tallas, envíos o compras al por mayor.',
+      texto: '¡Hola! Bienvenido a Sacha Shoes Colombia. Estoy aquí para ayudarte con modelos, colores, guía de tallas, envíos nacionales o compras al por mayor.',
       hora: this.horaActual(),
     },
   ]);
@@ -148,7 +148,7 @@ export class ChatbotTiendaComponent {
 
   // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   abrirWhatsApp() {
-    const msg = 'Hola Calzado Sacha, vengo desde la Tienda Online y me gustaría recibir asesoría.';
+    const msg = 'Hola Sacha Shoes Colombia, vengo desde la Tienda Online y me gustaría recibir asesoría.';
     window.open('https://wa.me' + WHATSAPP_VENTAS + '?text=' + encodeURIComponent(msg), '_blank');
   }
 
@@ -197,44 +197,52 @@ export class ChatbotTiendaComponent {
     // 1. GUÍA DE TALLAS
     if (q.includes('talla') || q.includes('medida') || q.includes('horma') || q.includes('numero')) {
       return {
-        texto: 'Manejamos numeración estándar del 34 al 41:\n• Talla 34: 22.0 cm\n• Talla 35: 22.5 cm\n• Talla 36: 23.0 cm\n• Talla 37: 23.5 cm\n• Talla 38: 24.5 cm\n• Talla 39: 25.0 cm\n• Talla 40: 25.5 cm\n• Talla 41: 26.0 cm\n\nSi estás entre dos tallas, te sugerimos elegir la talla habitual que usas en calzado cerrado.',
+        texto: 'Manejamos numeración nacional estándar del 34 al 41:\n• Talla 34: 22.0 cm\n• Talla 35: 22.5 cm\n• Talla 36: 23.0 cm\n• Talla 37: 23.5 cm\n• Talla 38: 24.5 cm\n• Talla 39: 25.0 cm\n• Talla 40: 25.5 cm\n• Talla 41: 26.0 cm\n\nSi estás entre dos tallas, te sugerimos elegir la talla habitual que usas en calzado cerrado.',
       };
     }
 
-    // 2. ENVÍOS, PAGOS Y GARANTÍAS
+    // 2. UBICACIÓN Y CONTACTO OFICIAL
+    if (q.includes('ubicacion') || q.includes('direccion') || q.includes('contacto') || q.includes('bucaramanga') || q.includes('telefono')) {
+      return {
+        texto: 'Nuestra sede principal y fábrica está ubicada en:\n• Dirección: Cra. 27 #20-24, Bucaramanga, Santander, Colombia\n• Teléfono / WhatsApp: (+57) 316 876 2181\n• Correo: info@sachashoes.com.co',
+        mostrarWhatsApp: true,
+      };
+    }
+
+    // 3. ENVÍOS, PAGOS Y GARANTÍAS
     if (q.includes('envio') || q.includes('pago') || q.includes('entrega') || q.includes('garantia') || q.includes('cambio')) {
       return {
-        texto: '• Envíos: Despachamos a todo el país. El tiempo estimado es de 2 a 4 días hábiles.\n• Pagos: Aceptamos transferencias bancarias y pago contraentrega según ciudad.\n• Garantía y cambios: Todos nuestros zapatos cuentan con garantía de fábrica y cambio por talla sin uso.',
+        texto: '• Envíos: Despachamos a toda Colombia desde Bucaramanga (2 a 4 días hábiles según destino).\n• Pagos: Transferencia Bancolombia, Nequi, Daviplata o pago contraentrega según ciudad.\n• Garantía y cambios: Calzado 100% colombiano con garantía de fábrica y cambio por talla sin uso.',
         mostrarWhatsApp: true,
       };
     }
 
-    // 3. VENTAS AL POR MAYOR / FERIAS / DISTRIBUIDORES
+    // 4. VENTAS AL POR MAYOR / FERIAS / DISTRIBUIDORES
     if (q.includes('mayor') || q.includes('docena') || q.includes('distribuidor') || q.includes('negocio') || q.includes('feria')) {
       return {
-        texto: '¡Claro que sí! Somos fabricantes directos. Para pedidos al por mayor (a partir de 6 o 12 pares surtidos) manejamos precios especiales de fábrica y envíos nacionales e internacionales.',
+        texto: '¡Somos fabricantes directos en Bucaramanga! Para pedidos al por mayor (a partir de 6 o 12 pares surtidos) manejamos precios especiales de fábrica y envíos nacionales e internacionales.',
         mostrarWhatsApp: true,
       };
     }
 
-    // 4. LISTADO DE MODELOS DISPONIBLES
+    // 5. LISTADO DE MODELOS DISPONIBLES
     if (q.includes('modelo') || q.includes('catalogo') || q.includes('disponible') || q.includes('precio') || q.includes('zapato')) {
       if (!catalogo.length) {
         return {
-          texto: 'Estamos actualizando nuestra colección en vitrina. Escríbenos por WhatsApp para enviarte los últimos diseños disponibles.',
+          texto: 'Estamos actualizando nuestra colección en vitrina. Escríbenos por WhatsApp al (+57) 316 876 2181 para enviarte los últimos diseños disponibles.',
           mostrarWhatsApp: true,
         };
       }
       const lista = catalogo
         .slice(0, 6)
-        .map(r => `• ${r.modelo}: $${this.precioPublico(r).toLocaleString('es-CO')} (${(r.colores ?? []).join(', ') || 'Varios colores'})`)
+        .map(r => `• ${r.modelo}: $${this.precioPublico(r).toLocaleString('es-CO')} COP (${(r.colores ?? []).join(', ') || 'Varios colores'})`)
         .join('\n');
       return {
         texto: `Estos son nuestros modelos disponibles actualmente:\n\n${lista}\n\nPuedes seleccionarlos directamente arriba y agregarlos a tu carrito.`,
       };
     }
 
-    // 5. BÚSQUEDA POR NOMBRE DE MODELO O COLOR ESPECÍFICO
+    // 6. BÚSQUEDA POR NOMBRE DE MODELO O COLOR ESPECÍFICO
     const palabras = q.split(/\s+/).filter(w => w.length >= 3);
     const coincidencias = catalogo.filter(r =>
       palabras.some(w =>
@@ -246,7 +254,7 @@ export class ChatbotTiendaComponent {
     if (coincidencias.length) {
       const detalle = coincidencias
         .slice(0, 4)
-        .map(r => `• ${r.modelo} — $${this.precioPublico(r).toLocaleString('es-CO')}\n  Colores: ${(r.colores ?? []).join(', ') || 'Estándar'} | Tallas: 34 al 41`)
+        .map(r => `• ${r.modelo} — $${this.precioPublico(r).toLocaleString('es-CO')} COP\n  Colores: ${(r.colores ?? []).join(', ') || 'Estándar'} | Tallas: 34 al 41`)
         .join('\n\n');
       return {
         texto: `Encontré estas opciones para ti:\n\n${detalle}\n\n¡Elige tu talla en la tarjeta del producto y agrégalo al carrito!`,
@@ -255,7 +263,7 @@ export class ChatbotTiendaComponent {
 
     // RESPUESTA POR DEFECTO
     return {
-      texto: 'Puedo ayudarte con:\n• Ver los modelos y precios disponibles\n• Consultar nuestra guía de tallas (34 al 41)\n• Información sobre envíos, pagos y garantías\n• Cotizaciones al por mayor\n\n¿Qué te gustaría consultar?',
+      texto: 'Puedo ayudarte con:\n• Ver los modelos y precios disponibles\n• Consultar nuestra guía de tallas (34 al 41)\n• Información sobre envíos, pagos y garantías\n• Ubicación en Bucaramanga y ventas al por mayor\n\n¿Qué te gustaría consultar?',
       mostrarWhatsApp: true,
     };
   }

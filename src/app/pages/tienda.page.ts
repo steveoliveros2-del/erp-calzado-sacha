@@ -199,6 +199,11 @@ imports: [
             </ion-card>
           }
         </div>
+           <div style="margin-top: 32px; padding: 18px 12px; border-top: 1px solid #e2e8f0; text-align: center; font-size: 12px; color: #64748b;">
+            <strong>Sacha Shoes Colombia</strong> · Cra. 27 #20-24, Bucaramanga, Santander<br>
+            WhatsApp Ventas: (+57) 316 876 2181 · info@sachashoes.com.co
+   </div>
+
          </div>
  </ion-content>
  <app-chatbot-tienda />
